@@ -99,6 +99,8 @@ p { margin: 0; }
   text-decoration: none;
 }
 .skip-link:focus { top: 8px; }
+/* El <main> recibe el foco del link "Saltar al contenido" (tabindex="-1"): sin contorno */
+main:focus { outline: none; }
 
 .eyebrow {
   font-size: 0.78rem;
