@@ -1,7 +1,7 @@
 # Mor Digital — sitio portfolio
 
 ## Contexto
-- Mor Digital es la marca de Lautaro: páginas web y automatizaciones para comercios y emprendedores de zona sur (Lomas de Zamora, Buenos Aires).
+- Mor Digital es la marca de Lautaro: páginas web y automatizaciones para comercios y emprendedores. Trabaja de forma remota: no mencionar zona ni localidad en el sitio.
 - El sitio se manda como link al contactar clientes, sobre todo por WhatsApp. Tiene que verse profesional y cargar rápido en el celular.
 - Se publica en Vercel o GitHub Pages como sitio estático.
 
@@ -29,3 +29,6 @@
 - Fondo negro `#111111` y dorado `#C9A227`, en línea con el logo (hexágono dorado metálico en espiral).
 - Premium y sobrio, no recargado. Dorado como acento, no como relleno.
 - Tipografía moderna, títulos con peso.
+- Motivo propio: el laberinto del logo (espiral de hexágonos concéntricos). Se genera con `npm run laberinto` (img/laberinto.svg y laberinto-mini.svg). Fondo del inicio al ~5% de opacidad y separadores entre secciones.
+- El dorado metálico con degradé (#g-gold / --gold-gradient) va solo en el botón principal y en los hexágonos de "Cómo trabajo". En el resto, dorado plano.
+- El chat del inicio es una demostración: el contacto se llama "Tu negocio", no un comercio inventado.

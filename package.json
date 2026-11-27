@@ -5,7 +5,8 @@
   "scripts": {
     "imagenes": "node _tools/optimize-images.js",
     "local": "node _tools/serve.js",
-    "capturas": "node _tools/capturas.js"
+    "capturas": "node _tools/capturas.js",
+    "laberinto": "node _tools/make-maze.js"
   },
   "devDependencies": {
     "sharp": "^0.34.0"
