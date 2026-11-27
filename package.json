@@ -1,0 +1,13 @@
+{
+  "name": "mor-digital-portfolio",
+  "private": true,
+  "description": "Sitio portfolio de Mor Digital (estático, sin build).",
+  "scripts": {
+    "imagenes": "node _tools/optimize-images.js",
+    "local": "node _tools/serve.js",
+    "capturas": "node _tools/capturas.js"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.0"
+  }
+}

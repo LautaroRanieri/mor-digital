@@ -1,0 +1,14 @@
+# Dependencias y cachés locales
+node_modules/
+.npm-cache/
+
+# Herramientas locales (scripts de imágenes, capturas y servidor)
+_tools/
+
+# Originales pesados: en el sitio se usan las versiones optimizadas de img/
+originals/
+capturas/
+
+# Sistema
+.DS_Store
+Thumbs.db

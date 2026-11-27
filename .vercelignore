@@ -1,0 +1,13 @@
+# Lo mismo que .gitignore, por si se despliega desde la terminal
+node_modules
+.npm-cache
+_tools
+originals
+capturas
+
+# Archivos del proyecto que no son parte del sitio
+package.json
+package-lock.json
+.npmrc
+CLAUDE.md
+.gitignore
