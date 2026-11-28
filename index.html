@@ -68,8 +68,8 @@
     <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
     </symbol>
-    <symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/>
+    <symbol id="i-clima" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9.5 3.5 12 5.5l2.5-2M9.5 20.5l2.5-2 2.5 2M3.6 10.2l3 .9-.6 3M20.4 13.8l-3-.9.6-3M6 7.1l.6 3-3 .8M18 16.9l-.6-3 3-.8"/>
     </symbol>
     <symbol id="i-send" viewBox="0 0 24 24" fill="currentColor">
       <path d="M3.4 20.4 21 12 3.4 3.6 3.4 10.2 15 12 3.4 13.8z"/>
@@ -134,11 +134,11 @@
           </a>
         </div>
 
-        <!-- Demo: el recorrido de un cliente nuevo, con un negocio ficticio (Navaja Barbería).
+        <!-- Demo: el recorrido de un cliente nuevo, con una empresa ficticia (Clivoria).
              El HTML muestra la página del negocio (paso c) quieta; main.js anima el loop
              salvo que el usuario pida "reducir movimiento". -->
         <figure class="hero-demo">
-          <div class="phone" role="img" aria-label="Ilustración con un negocio ficticio, Navaja Barbería: un cliente busca “barbería en Lomas” en Google, toca el primer resultado, entra a la página del negocio con sus servicios y precios, toca “Pedir turno” y se abre WhatsApp con el mensaje “Hola! Quiero un turno para el sábado” ya escrito.">
+          <div class="phone" role="img" aria-label="Ilustración con una empresa ficticia, Clivoria: un cliente busca “climatización para oficinas” en Google, toca el primer resultado, entra al sitio de la empresa con sus servicios, toca “Solicitar presupuesto” y se abre WhatsApp con el mensaje “Hola, quisiera un presupuesto para climatizar nuestras oficinas.” ya escrito.">
             <div class="phone-screen" aria-hidden="true">
 
               <!-- a) Búsqueda en Google -->
@@ -146,7 +146,7 @@
                 <div class="g-logo"><span class="b">G</span><span class="r">o</span><span class="y">o</span><span class="b">g</span><span class="g">l</span><span class="r">e</span></div>
                 <div class="g-box">
                   <svg class="g-icon"><use href="#i-search"/></svg>
-                  <span class="g-query" data-query>barbería en Lomas</span><span class="g-caret"></span>
+                  <span class="g-query" data-query>climatización para oficinas</span><span class="g-caret"></span>
                 </div>
                 <div class="g-hints"><span></span><span></span><span></span></div>
               </div>
@@ -155,15 +155,15 @@
               <div class="scene scene-results" data-scene="results">
                 <div class="g-top">
                   <span class="g-mini"><span class="b">G</span></span>
-                  <span class="g-box g-box-sm"><svg class="g-icon"><use href="#i-search"/></svg>barbería en Lomas</span>
+                  <span class="g-box g-box-sm"><svg class="g-icon"><use href="#i-search"/></svg>climatización para oficinas</span>
                 </div>
                 <div class="g-tabs"><span class="is-on">Todo</span><span>Maps</span><span>Imágenes</span><span>Noticias</span></div>
                 <div class="g-results">
                   <div class="g-result is-top" data-tap="results">
-                    <span class="g-site"><span class="g-fav">N</span>navajabarberia.com.ar</span>
-                    <strong class="g-title">Navaja Barbería</strong>
-                    <span class="g-rating">4,9 <span class="g-stars">★★★★★</span></span>
-                    <span class="g-snippet">Cortes, barba y turnos por WhatsApp.</span>
+                    <span class="g-site"><span class="g-fav">C</span>clivoria.com.ar</span>
+                    <strong class="g-title">Clivoria · Soluciones en climatización</strong>
+                    <span class="g-rating">4,8 <span class="g-stars">★★★★★</span></span>
+                    <span class="g-snippet">Instalación y mantenimiento para empresas.</span>
                     <span class="tap"></span>
                   </div>
                   <div class="g-result is-ghost"><span></span><span></span><span></span></div>
@@ -174,18 +174,17 @@
               <!-- c) Página del negocio (estado quieto) -->
               <div class="scene scene-site is-active" data-scene="site">
                 <div class="site-cover">
-                  <span class="site-pole"></span>
-                  <svg class="site-scissors"><use href="#i-scissors"/></svg>
+                  <svg class="site-icon"><use href="#i-clima"/></svg>
                 </div>
                 <div class="site-body">
-                  <strong class="site-name">Navaja Barbería</strong>
-                  <span class="site-sub">Cortes clásicos y modernos</span>
+                  <strong class="site-name">Clivoria</strong>
+                  <span class="site-sub">Soluciones en climatización</span>
                   <ul class="site-services">
-                    <li><span>Corte</span><b>$12.000</b></li>
-                    <li><span>Barba</span><b>$8.000</b></li>
-                    <li><span>Corte + barba</span><b>$18.000</b></li>
+                    <li>Instalación</li>
+                    <li>Mantenimiento preventivo</li>
+                    <li>Proyectos corporativos</li>
                   </ul>
-                  <span class="site-cta" data-tap="site"><svg><use href="#i-wa"/></svg>Pedir turno<span class="tap"></span></span>
+                  <span class="site-cta" data-tap="site"><svg><use href="#i-wa"/></svg>Solicitar presupuesto<span class="tap"></span></span>
                 </div>
               </div>
 
@@ -193,9 +192,9 @@
               <div class="scene scene-wa" data-scene="wa">
                 <div class="chat-header">
                   <svg class="chat-back"><use href="#i-back"/></svg>
-                  <span class="chat-avatar">N</span>
+                  <span class="chat-avatar">C</span>
                   <span class="chat-contact">
-                    <strong>Navaja Barbería</strong>
+                    <strong>Clivoria</strong>
                     <span class="chat-status">en línea</span>
                   </span>
                 </div>
@@ -203,7 +202,7 @@
                   <span class="chat-day">Hoy</span>
                 </div>
                 <div class="chat-input">
-                  <span class="chat-field">Hola! Quiero un turno para el sábado</span>
+                  <span class="chat-field">Hola, quisiera un presupuesto para climatizar nuestras oficinas.</span>
                   <span class="chat-send"><svg><use href="#i-send"/></svg></span>
                 </div>
               </div>

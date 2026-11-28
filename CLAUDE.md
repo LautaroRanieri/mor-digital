@@ -32,5 +32,5 @@
 - Tipografía moderna, títulos con peso.
 - Motivo propio: el laberinto del logo (espiral de hexágonos concéntricos). Se genera con `npm run laberinto` (img/laberinto.svg y laberinto-mini.svg). Fondo del inicio al ~5% de opacidad y separadores entre secciones.
 - El dorado metálico con degradé (#g-gold / --gold-gradient) va solo en el botón principal y en los hexágonos de "Cómo trabajamos". En el resto, dorado plano.
-- La animación del inicio usa un negocio ficticio, "Navaja Barbería" (navajabarberia.com.ar no existe; verificado). Se aclara en el aria-label del celular. Con "reducir movimiento" se ve quieta la página del negocio.
+- La animación del inicio usa una empresa ficticia, "Clivoria · Soluciones en climatización" (clivoria.com.ar/.com/.ar/.net sin DNS y sin empresa con ese nombre; verificado). "Clima Norte" se descartó porque existe. Se aclara en el aria-label del celular. Con "reducir movimiento" se ve quieta la página de la empresa.
 - Sin títulos chicos en mayúsculas con espaciado (eyebrows). Los rubros van en texto chico gris normal.

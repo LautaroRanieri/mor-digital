@@ -256,7 +256,7 @@
   }
 
   // ---------- Demo del inicio: el recorrido de un cliente nuevo ----------
-  // Negocio ficticio (Navaja Barbería). El HTML muestra quieta la página del negocio (paso c).
+  // Empresa ficticia (Clivoria). El HTML muestra quieta la página del negocio (paso c).
   // Si el usuario no pidió "reducir movimiento", se reproduce en loop:
   // búsqueda en Google → resultados → página del negocio → WhatsApp con el mensaje escrito.
   // Solo corre mientras el celular está en pantalla y la pestaña visible.
