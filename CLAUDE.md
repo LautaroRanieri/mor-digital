@@ -1,7 +1,8 @@
 # Mor Digital — sitio portfolio
 
 ## Contexto
-- Mor Digital es la marca de Lautaro: páginas web y automatizaciones para comercios y emprendedores. Trabaja de forma remota: no mencionar zona ni localidad en el sitio.
+- Mor Digital es la marca de Lautaro. Servicio principal: PÁGINAS WEB para comercios y emprendedores. Automatizaciones, marketing y mantenimiento son extras.
+- Trabaja de forma remota: no mencionar zona ni localidad de Mor Digital en el sitio.
 - El sitio se manda como link al contactar clientes, sobre todo por WhatsApp. Tiene que verse profesional y cargar rápido en el celular.
 - Se publica en Vercel o GitHub Pages como sitio estático.
 
@@ -31,4 +32,5 @@
 - Tipografía moderna, títulos con peso.
 - Motivo propio: el laberinto del logo (espiral de hexágonos concéntricos). Se genera con `npm run laberinto` (img/laberinto.svg y laberinto-mini.svg). Fondo del inicio al ~5% de opacidad y separadores entre secciones.
 - El dorado metálico con degradé (#g-gold / --gold-gradient) va solo en el botón principal y en los hexágonos de "Cómo trabajo". En el resto, dorado plano.
-- El chat del inicio es una demostración: el contacto se llama "Tu negocio", no un comercio inventado.
+- La animación del inicio usa un negocio ficticio, "Navaja Barbería" (navajabarberia.com.ar no existe; verificado). Se aclara en el aria-label del celular. Con "reducir movimiento" se ve quieta la página del negocio.
+- Sin títulos chicos en mayúsculas con espaciado (eyebrows). Los rubros van en texto chico gris normal.

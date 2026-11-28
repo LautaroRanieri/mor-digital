@@ -9,5 +9,8 @@ const WHATSAPP_NUMBER = "5491131381613";
 // Usuario de Instagram, sin "@".
 const INSTAGRAM_USER = "mor_paginaswebs_edicion";
 
-// Mensaje que aparece ya escrito al abrir WhatsApp.
+// Mensaje que aparece ya escrito al abrir WhatsApp (Contacto y botón flotante).
 const WHATSAPP_MESSAGE = "Hola Lautaro, vi tu portfolio y quiero consultar por una página";
+
+// Mensaje del botón "Quiero mi página" del inicio.
+const WHATSAPP_MESSAGE_PAGINA = "Hola Lautaro, quiero consultar por una página web";

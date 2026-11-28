@@ -22,11 +22,13 @@
   // ---------- Contacto (WhatsApp e Instagram) ----------
 
   function setupContactLinks() {
-    const waUrl = `https://wa.me/${encodeURIComponent(WHATSAPP_NUMBER)}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+    // data-wa="pagina" usa el mensaje para pedir una página; el resto, el mensaje general
+    const waUrl = (msg) => `https://wa.me/${encodeURIComponent(WHATSAPP_NUMBER)}?text=${encodeURIComponent(msg)}`;
+    const messages = { pagina: WHATSAPP_MESSAGE_PAGINA };
     const igUrl = `https://www.instagram.com/${encodeURIComponent(INSTAGRAM_USER)}/`;
 
     document.querySelectorAll("[data-wa]").forEach((a) => {
-      a.href = waUrl;
+      a.href = waUrl(messages[a.dataset.wa] || WHATSAPP_MESSAGE);
       a.target = "_blank";
       a.rel = "noopener";
     });
@@ -81,19 +83,21 @@
     return `<ul class="includes">${items.map((t) => `<li>${icon("check", "")}<span>${esc(t)}</span></li>`).join("")}</ul>`;
   }
 
-  function projectBody(p) {
+  // Título, rubro (chico y gris) y descripción
+  function projectHead(p) {
     const tag = p.tipo === "cliente" ? `<span class="tag">Cliente:</span> ` : "";
-    const label = p.destacado ? `<span class="featured-label">Caso destacado</span>` : "";
+    return `
+        <h3>${tag}${esc(p.titulo)}</h3>
+        ${p.rubro ? `<p class="project-rubro">${esc(p.rubro)}</p>` : ""}
+        ${p.descripcion ? `<p class="project-desc">${esc(p.descripcion)}</p>` : ""}`;
+  }
+
+  // Qué incluye y botones
+  function projectRest(p) {
     const links = (p.links || []).map((l) => externalLink(l.url, l.texto)).join("");
     return `
-      <div class="project-body">
-        ${label}
-        ${p.rubro ? `<p class="project-rubro">${esc(p.rubro)}</p>` : ""}
-        <h3>${tag}${esc(p.titulo)}</h3>
-        ${p.descripcion ? `<p class="project-desc">${esc(p.descripcion)}</p>` : ""}
         ${includesList(p.incluye)}
-        ${links ? `<div class="project-links">${links}</div>` : ""}
-      </div>`;
+        ${links ? `<div class="project-links">${links}</div>` : ""}`;
   }
 
   function carousel(p, sizes) {
@@ -140,7 +144,15 @@
     if (imgs.length > 1) media = carousel(p, sizes);
     else if (imgs.length === 1) media = `<div class="shot">${picture(imgs[0], sizes)}</div>`;
 
-    return `<article class="project-card reveal${featured ? " is-featured" : ""}">${media}${projectBody(p)}</article>`;
+    // Destacado: título arriba, después las imágenes y al final los puntos (en escritorio se acomoda en 2 columnas).
+    if (featured) {
+      return `<article class="project-card is-featured reveal">
+        <div class="project-head">${projectHead(p)}</div>
+        ${media}
+        <div class="project-rest">${projectRest(p)}</div>
+      </article>`;
+    }
+    return `<article class="project-card reveal">${media}<div class="project-body">${projectHead(p)}${projectRest(p)}</div></article>`;
   }
 
   function renderProjects() {
@@ -243,87 +255,67 @@
     items.forEach((el) => io.observe(el));
   }
 
-  // ---------- Demo del inicio: chat que se responde solo ----------
-  // El HTML trae el chat completo. Si el usuario pide "reducir movimiento", se queda así.
-  // Si no, se esconde y se reproduce en loop, solo mientras el celular está en pantalla.
+  // ---------- Demo del inicio: el recorrido de un cliente nuevo ----------
+  // Negocio ficticio (Navaja Barbería). El HTML muestra quieta la página del negocio (paso c).
+  // Si el usuario no pidió "reducir movimiento", se reproduce en loop:
+  // búsqueda en Google → resultados → página del negocio → WhatsApp con el mensaje escrito.
+  // Solo corre mientras el celular está en pantalla y la pestaña visible.
 
-  function setupChatDemo() {
-    const stream = document.querySelector("[data-chat]");
-    if (!stream || reduceMotion) return;
+  function setupJourneyDemo() {
+    const screen = document.querySelector(".phone-screen");
+    if (!screen || reduceMotion) return;
 
-    const phone = stream.closest(".phone");
-    const msgs = [...stream.querySelectorAll("[data-msg]")];
-    const typing = stream.querySelector("[data-typing]");
-    const status = document.querySelector("[data-chat-status]");
+    const phone = screen.closest(".phone");
+    const scenes = Object.fromEntries([...screen.querySelectorAll("[data-scene]")].map((el) => [el.dataset.scene, el]));
+    const query = screen.querySelector("[data-query]");
+    const fullQuery = query.textContent;
+    const taps = Object.fromEntries([...screen.querySelectorAll("[data-tap]")].map((el) => [el.dataset.tap, el]));
 
-    const setStatus = (isTyping) => {
-      status.textContent = isTyping ? "escribiendo…" : "en línea";
-      status.classList.toggle("is-typing", isTyping);
+    const show = (name) => Object.entries(scenes).forEach(([k, el]) => el.classList.toggle("is-active", k === name));
+    const tap = (name) => {
+      const el = taps[name];
+      el.classList.remove("is-tapping");
+      void el.offsetWidth; // reinicia la animación del toque
+      el.classList.add("is-tapping");
     };
-    const show = (m) => {
-      m.hidden = false;
-      m.classList.add("pop");
-      if (m.classList.contains("out")) m.classList.add("unread");
-    };
-    const startTyping = (readMsg) => {
-      readMsg.classList.remove("unread"); // el negocio "leyó": tildes azules
-      typing.hidden = false;
-      typing.classList.add("pop");
-      setStatus(true);
-    };
-    const stopTyping = () => {
-      typing.hidden = true;
-      typing.classList.remove("pop");
-      setStatus(false);
-    };
-    const reset = () => {
-      msgs.forEach((m) => {
-        m.hidden = true;
-        m.classList.remove("pop", "unread");
-      });
-      stopTyping();
-      stream.classList.remove("is-fading");
-    };
+    const clearTaps = () => Object.values(taps).forEach((el) => el.classList.remove("is-tapping"));
 
-    // Guion: [espera en ms antes del paso, qué pasa]
-    const SCRIPT = [
-      [700, () => show(msgs[0])],
-      [900, () => startTyping(msgs[0])],
-      [1900, () => { stopTyping(); show(msgs[1]); }],
-      [1900, () => show(msgs[2])],
-      [800, () => startTyping(msgs[2])],
-      [1900, () => { stopTyping(); show(msgs[3]); }],
-      [4800, () => stream.classList.add("is-fading")],
-      [600, reset],
-    ];
-
-    let step = 0;
-    let timer = null;
+    let timers = [];
     let running = false;
     let inView = false;
+    const at = (ms, fn) => timers.push(setTimeout(fn, ms));
 
-    const next = () => {
-      const [delay, action] = SCRIPT[step];
-      timer = setTimeout(() => {
-        action();
-        step = (step + 1) % SCRIPT.length;
-        if (running) next();
-      }, delay);
+    // Un ciclo completo dura ~11 s: cada paso ~2,5 s
+    const CYCLE = 11000;
+    const cycle = () => {
+      clearTaps();
+      query.textContent = "";
+      show("search");
+      // a) la búsqueda se escribe letra por letra
+      [...fullQuery].forEach((_, i) => at(350 + i * 75, () => (query.textContent = fullQuery.slice(0, i + 1))));
+      // b) resultados; se toca el primero
+      at(2500, () => show("results"));
+      at(3900, () => tap("results"));
+      // c) página del negocio; se toca "Pedir turno"
+      at(4900, () => { clearTaps(); show("site"); });
+      at(6600, () => tap("site"));
+      // d) WhatsApp con el mensaje ya escrito
+      at(7400, () => { clearTaps(); show("wa"); });
+      at(CYCLE, () => running && cycle());
     };
+
     const start = () => {
       if (running) return;
       running = true;
-      reset();
-      step = 0;
-      next();
+      cycle();
     };
     const stop = () => {
       running = false;
-      clearTimeout(timer);
+      timers.forEach(clearTimeout);
+      timers = [];
     };
     const sync = () => (inView && !document.hidden ? start() : stop());
 
-    reset();
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
@@ -434,11 +426,31 @@
     else window.addEventListener("resize", build, { passive: true });
   }
 
+  // ---------- Botón flotante: se oculta con Contacto o el pie en pantalla ----------
+
+  function setupFloatingWa() {
+    const btn = document.querySelector(".wa-float");
+    const targets = [document.getElementById("contacto"), document.querySelector(".site-footer")].filter(Boolean);
+    if (!btn || !targets.length || !("IntersectionObserver" in window)) return;
+    const visible = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        const hide = visible.size > 0;
+        btn.classList.toggle("is-hidden", hide);
+        btn.tabIndex = hide ? -1 : 0;
+      },
+      { threshold: 0.15 }
+    );
+    targets.forEach((t) => io.observe(t));
+  }
+
   // ---------- Inicio ----------
 
   setupContactLinks();
   renderProjects();
   setupReveal();
-  setupChatDemo();
+  setupJourneyDemo();
+  setupFloatingWa();
   setupStepsTrace();
 })();
