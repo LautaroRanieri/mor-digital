@@ -244,12 +244,12 @@ main:focus { outline: none; }
 .hero-actions { grid-area: actions; }
 
 .hero h1 {
-  font-size: clamp(2.25rem, 9.6vw, 4.1rem);
+  font-size: clamp(1.6rem, 7.6vw, 3.6rem);
   font-weight: 700;
-  line-height: 1.04;
+  line-height: 1.08;
   letter-spacing: -0.035em;
-  max-width: 13ch;
 }
+.hero h1 .h1-line { display: block; white-space: nowrap; }
 .hero h1 .hl { color: var(--gold); }
 
 .hero-lead {
@@ -268,6 +268,7 @@ main:focus { outline: none; }
 
 /* Escritorio: texto y botones a la izquierda, celular a la derecha */
 @media (min-width: 960px) {
+  .hero h1 { font-size: clamp(2.4rem, 4.1vw, 2.9rem); }
   .hero {
     min-height: calc(100svh - var(--header-h));
     display: flex;
