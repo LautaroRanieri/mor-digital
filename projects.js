@@ -64,6 +64,46 @@ const PROJECTS = [
     links: [{ texto: "Ver sitio de InterproAV", url: "https://www.interproav.com" }],
   },
   {
+    titulo: "ZIPIT Insumos",
+    tipo: "cliente",
+    rubro: "Distribución industrial",
+    descripcion: "Sitio institucional para una pyme importadora de bulonería y fijaciones.",
+    incluye: [
+      "Catálogo de 13 categorías de productos",
+      "Pedidos de cotización por WhatsApp",
+      "Formulario de contacto",
+      "Diseño adaptado al celular",
+    ],
+    imagenes: [
+      {
+        captura: "capturas/zipit/inicio.png",
+        capturaMobile: "capturas/zipit/inicio-mobile.png",
+        alt: "Captura de la página de inicio de ZIPIT Insumos",
+      },
+    ],
+    links: [{ texto: "Ver sitio", url: "https://zipit.com.ar" }],
+  },
+  {
+    titulo: "Pal Dental",
+    tipo: "cliente",
+    rubro: "Salud · Madrid, España",
+    descripcion: "Sitio para una clínica odontológica en Madrid.",
+    incluye: [
+      "Turnos por WhatsApp",
+      "Reseñas de pacientes de Google",
+      "Ubicación y contacto directo",
+      "Diseño adaptado al celular",
+    ],
+    imagenes: [
+      {
+        // Sin captura de celular: el sitio nunca termina de cargar en vista móvil con Playwright.
+        captura: "capturas/paldental/inicio.png",
+        alt: "Captura de la página de inicio de Pal Dental",
+      },
+    ],
+    links: [{ texto: "Ver sitio", url: "https://paldental.online" }],
+  },
+  {
     titulo: "PatasGarras",
     tipo: "cliente",
     rubro: "Mascotas",
@@ -81,6 +121,26 @@ const PROJECTS = [
       },
     ],
     links: [{ texto: "Ver sitio", url: "https://patasgarras.com.ar" }],
+  },
+  {
+    titulo: "Entre Amigos con Liz",
+    tipo: "cliente",
+    rubro: "Asesoría y mentoría",
+    descripcion: "Sitio personal para un espacio de asesoría y mentoría para latinos en el mundo.",
+    incluye: [
+      "Presentación y trayectoria",
+      "Galería de fotos y videos",
+      "Contacto por WhatsApp y formulario",
+      "Diseño adaptado al celular",
+    ],
+    imagenes: [
+      {
+        captura: "capturas/entreamigos/inicio.png",
+        capturaMobile: "capturas/entreamigos/inicio-mobile.png",
+        alt: "Captura de la página de inicio de Entre Amigos con Liz",
+      },
+    ],
+    links: [{ texto: "Ver sitio", url: "https://entreamigosconliz.com" }],
   },
   {
     titulo: "ELECTROFIX",
