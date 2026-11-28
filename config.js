@@ -10,7 +10,7 @@ const WHATSAPP_NUMBER = "5491131381613";
 const INSTAGRAM_USER = "mor_paginaswebs_edicion";
 
 // Mensaje que aparece ya escrito al abrir WhatsApp (Contacto y botón flotante).
-const WHATSAPP_MESSAGE = "Hola Lautaro, vi tu portfolio y quiero consultar por una página";
+const WHATSAPP_MESSAGE = "Hola, vi el sitio de Mor Digital y quisiera hacer una consulta sobre un sitio web.";
 
-// Mensaje del botón "Quiero mi página" del inicio.
-const WHATSAPP_MESSAGE_PAGINA = "Hola Lautaro, quiero consultar por una página web";
+// Mensaje del botón "Solicitar propuesta" del inicio.
+const WHATSAPP_MESSAGE_PAGINA = "Hola, quisiera solicitar una propuesta para el sitio web de mi empresa.";

@@ -328,7 +328,7 @@
     document.addEventListener("visibilitychange", sync);
   }
 
-  // ---------- "Cómo trabajo": trazo que se dibuja con el scroll ----------
+  // ---------- "Cómo trabajamos": trazo que se dibuja con el scroll ----------
   // Une los centros de los hexágonos (los hexágonos tapan la línea) con un quiebre
   // en forma de medio hexágono entre cada paso. Vertical en celular, horizontal en escritorio.
 

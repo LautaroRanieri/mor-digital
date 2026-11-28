@@ -21,7 +21,7 @@
 - Los links externos abren en otra pestaña con `rel="noopener"`.
 
 ## Contenido
-- Textos en español rioplatense (vos).
+- Tono formal y profesional, orientado a empresas. Primera persona del plural ("desarrollamos", "acompañamos"); al lector, impersonal o "su empresa". Nada de voseo ni modismos ("al toque", "sin vueltas", "charlamos").
 - Nada de precios por ahora.
 - No inventar testimonios, cantidad de clientes, años de experiencia ni resultados o métricas.
 - No prometer resultados concretos: ni posiciones en Google, ni porcentajes, ni cantidad de ventas o visitas.
@@ -31,6 +31,6 @@
 - Premium y sobrio, no recargado. Dorado como acento, no como relleno.
 - Tipografía moderna, títulos con peso.
 - Motivo propio: el laberinto del logo (espiral de hexágonos concéntricos). Se genera con `npm run laberinto` (img/laberinto.svg y laberinto-mini.svg). Fondo del inicio al ~5% de opacidad y separadores entre secciones.
-- El dorado metálico con degradé (#g-gold / --gold-gradient) va solo en el botón principal y en los hexágonos de "Cómo trabajo". En el resto, dorado plano.
+- El dorado metálico con degradé (#g-gold / --gold-gradient) va solo en el botón principal y en los hexágonos de "Cómo trabajamos". En el resto, dorado plano.
 - La animación del inicio usa un negocio ficticio, "Navaja Barbería" (navajabarberia.com.ar no existe; verificado). Se aclara en el aria-label del celular. Con "reducir movimiento" se ve quieta la página del negocio.
 - Sin títulos chicos en mayúsculas con espaciado (eyebrows). Los rubros van en texto chico gris normal.

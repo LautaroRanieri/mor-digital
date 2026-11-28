@@ -28,7 +28,7 @@ const PROJECTS = [
     destacado: true,
     rubro: "Integración audiovisual",
     descripcion:
-      "Empresa de integración audiovisual. Le diseñé y desarrollé 3 landings de servicio dentro de su sitio.",
+      "Empresa de integración audiovisual. Diseñamos y desarrollamos tres landings de servicio dentro de su sitio.",
     incluye: [
       "Estructura pensada para convertir: beneficios, proyectos, proceso y preguntas frecuentes",
       "Formulario de contacto con selector de tipo de proyecto",
