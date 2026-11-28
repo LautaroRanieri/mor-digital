@@ -65,7 +65,7 @@ const PROJECTS = [
   },
   {
     titulo: "PatasGarras",
-    tipo: "propio",
+    tipo: "cliente",
     rubro: "Mascotas",
     descripcion: "Plataforma para dueños de mascotas y comercios del rubro.",
     incluye: [
