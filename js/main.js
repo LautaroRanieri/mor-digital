@@ -31,6 +31,10 @@
       a.href = waUrl(messages[a.dataset.wa] || WHATSAPP_MESSAGE);
       a.target = "_blank";
       a.rel = "noopener";
+      // Consulta por WhatsApp para Google Analytics (gtag se define en el <head> de index.html)
+      a.addEventListener("click", () => {
+        if (typeof window.gtag === "function") window.gtag("event", "generate_lead", { method: "whatsapp" });
+      });
     });
     document.querySelectorAll("[data-ig]").forEach((a) => {
       a.href = igUrl;
